@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../Pages/Dashboard.css';
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function Dashboard() {
     const [originalUrl, setOriginalUrl] = useState('');
     const [links, setLinks] = useState([]);
@@ -13,7 +15,7 @@ function Dashboard() {
     const token = localStorage.getItem('token');
 
     const api = axios.create({
-        baseURL: 'http://localhost:5000/api/url',
+        baseURL: `${API_URL}/api/url`,
         headers: {
             Authorization: `Bearer ${token}`
         }
@@ -92,7 +94,7 @@ function Dashboard() {
     };
 
     const copyLink = async (shortCode) => {
-        const shortUrl = `http://localhost:5000/${shortCode}`;
+        const shortUrl = `${API_URL}/${shortCode}`;
 
         try {
             await navigator.clipboard.writeText(shortUrl);
@@ -106,19 +108,21 @@ function Dashboard() {
         localStorage.removeItem('token');
         window.location.href = '/login';
     };
+
     const totalLinks = links.length;
 
     const totalClicks = links.reduce((total, link) => {
-        return total + link.totalClicks;
+        return total + (link.totalClicks || 0);
     }, 0);
 
     const averageClicks = totalLinks === 0
         ? 0
         : (totalClicks / totalLinks).toFixed(1);
-        const maxClicks = Math.max(
-  ...links.map((link) => link.totalClicks || 0),
-  1
-);
+
+    const maxClicks = Math.max(
+        ...links.map((link) => link.totalClicks || 0),
+        1
+    );
 
     return (
         <div className="dashboard">
@@ -129,7 +133,6 @@ function Dashboard() {
 
             <main className="dashboard-content">
                 <section className="stats-container">
-
                     <div className="stat-card">
                         <h3>Total Links</h3>
                         <h2>{totalLinks}</h2>
@@ -144,39 +147,40 @@ function Dashboard() {
                         <h3>Average Clicks</h3>
                         <h2>{averageClicks}</h2>
                     </div>
-
                 </section>
+
                 <section className="welcome-section">
                     <h2>Dashboard</h2>
                     <p>Manage and track all your shortened URLs.</p>
                 </section>
+
                 <section className="analytics-section">
-  <h3>Click Analytics</h3>
+                    <h3>Click Analytics</h3>
 
-  {links.length === 0 ? (
-    <p>No data available.</p>
-  ) : (
-    links.map((link) => {
-      const percentage =
-        ((link.totalClicks || 0) / maxClicks) * 100;
+                    {links.length === 0 ? (
+                        <p>No data available.</p>
+                    ) : (
+                        links.map((link) => {
+                            const percentage =
+                                ((link.totalClicks || 0) / maxClicks) * 100;
 
-      return (
-        <div className="analytics-item" key={link._id}>
-          <p>{link.shortCode}</p>
+                            return (
+                                <div className="analytics-item" key={link._id}>
+                                    <p>{link.shortCode}</p>
 
-          <div className="bar-background">
-            <div
-              className="bar-fill"
-              style={{ width: `${percentage}%` }}
-            ></div>
-          </div>
+                                    <div className="bar-background">
+                                        <div
+                                            className="bar-fill"
+                                            style={{ width: `${percentage}%` }}
+                                        ></div>
+                                    </div>
 
-          <span>{link.totalClicks || 0} clicks</span>
-        </div>
-      );
-    })
-  )}
-</section>
+                                    <span>{link.totalClicks || 0} clicks</span>
+                                </div>
+                            );
+                        })
+                    )}
+                </section>
 
                 <section className="create-section">
                     <h3>Create Short URL</h3>
@@ -208,6 +212,7 @@ function Dashboard() {
                         />
 
                         <button type="submit">Search</button>
+
                         <button
                             type="button"
                             className="reset-btn"
@@ -221,7 +226,9 @@ function Dashboard() {
                     </form>
                 </section>
 
-                {message && <p className="dashboard-message">{message}</p>}
+                {message && (
+                    <p className="dashboard-message">{message}</p>
+                )}
 
                 <section className="links-section">
                     <h3>My Links ({links.length})</h3>
@@ -249,7 +256,7 @@ function Dashboard() {
 
                                             <td>
                                                 <a
-                                                    href={`http://localhost:5000/${link.shortCode}`}
+                                                    href={`${API_URL}/${link.shortCode}`}
                                                     target="_blank"
                                                     rel="noreferrer"
                                                 >
