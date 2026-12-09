@@ -1,252 +1,498 @@
 
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6fb;
+    color: #333;
+}
+
+/* ==============================
+   DASHBOARD MAIN
+============================== */
 
 .dashboard {
-  min-height: 100vh;
-  background: #f1f5f9;
-  font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #f4f6fb;
 }
 
+/* ==============================
+   HEADER / NAVBAR
+============================== */
+
 .dashboard-header {
-  background: #4f46e5;
-  color: white;
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+    width: 100%;
+    padding: 18px 7%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 .dashboard-header h1 {
-  font-size: 28px;
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 .dashboard-header button {
-  background: white;
-  color: #4f46e5;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
+    padding: 10px 24px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
 }
+
+.dashboard-header button:hover {
+    background: #f0f0ff;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   DASHBOARD CONTENT
+============================== */
 
 .dashboard-content {
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 20px;
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
 }
 
-.welcome-section {
-  margin-bottom: 30px;
-}
-
-.welcome-section h2 {
-  font-size: 30px;
-  color: #1e293b;
-  margin-bottom: 8px;
-}
-
-.welcome-section p {
-  color: #64748b;
-}
-
-.create-section,
-.search-section,
-.links-section {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-}
-
-.dashboard-content h3 {
-  color: #1e293b;
-  margin-bottom: 20px;
-}
-
-.create-section form,
-.search-section form {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.create-section input,
-.search-section input {
-  flex: 1;
-  min-width: 180px;
-  padding: 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
-  outline: none;
-}
-
-.create-section input:focus,
-.search-section input:focus {
-  border-color: #4f46e5;
-}
-
-.create-section button,
-.search-section button {
-  padding: 13px 20px;
-  background: #4f46e5;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  cursor: pointer;
-}
-
-.search-section .reset-btn {
-  background: #64748b;
-}
-
-.dashboard-message {
-  padding: 12px;
-  background: #e0e7ff;
-  color: #3730a3;
-  border-radius: 7px;
-  margin-bottom: 20px;
-}
-
-.empty-message {
-  color: #64748b;
-  padding: 15px 0;
-}
-
-.table-wrapper {
-  overflow-x: auto;
-}
-
-.links-section table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-.links-section th,
-.links-section td {
-  padding: 15px;
-  text-align: left;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.links-section th {
-  background: #f8fafc;
-  color: #334155;
-}
-
-.original-url {
-  max-width: 250px;
-  overflow-wrap: anywhere;
-}
-
-.links-section td a {
-  color: #4f46e5;
-  text-decoration: none;
-}
-
-.actions {
-  display: flex;
-  gap: 8px;
-}
-
-.actions button {
-  padding: 8px 12px;
-  background: #4f46e5;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.actions .delete-btn {
-  background: #dc2626;
-}
-
-
-/* Dashboard Stats */
+/* ==============================
+   STATISTICS CARDS
+============================== */
 
 .stats-container {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 35px;
 }
 
 .stat-card {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #667eea;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
 }
 
 .stat-card h3 {
-  color: #64748b;
-  font-size: 16px;
-  margin-bottom: 15px;
+    font-size: 15px;
+    color: #777;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
 .stat-card h2 {
-  color: #4f46e5;
-  font-size: 30px;
+    font-size: 32px;
+    color: #667eea;
+    font-weight: 800;
 }
 
-/* Click Analytics */
+/* ==============================
+   WELCOME SECTION
+============================== */
 
-.analytics-section {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+.welcome-section {
+    margin-bottom: 28px;
 }
+
+.welcome-section h2 {
+    font-size: 28px;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* ==============================
+   COMMON SECTION STYLING
+============================== */
+
+.analytics-section,
+.create-section,
+.search-section,
+.links-section {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.analytics-section h3,
+.create-section h3,
+.search-section h3,
+.links-section h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 22px;
+}
+
+/* ==============================
+   CLICK ANALYTICS
+============================== */
 
 .analytics-item {
-  margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 120px 1fr 90px;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
 .analytics-item p {
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    overflow-wrap: anywhere;
 }
 
 .bar-background {
-  width: 100%;
-  height: 12px;
-  background: #e2e8f0;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-bottom: 6px;
+    height: 12px;
+    background: #edf0f7;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
 .bar-fill {
-  height: 100%;
-  background: #4f46e5;
-  border-radius: 10px;
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 20px;
+    transition: width 0.5s ease;
 }
 
 .analytics-item span {
-  color: #64748b;
-  font-size: 13px;
+    font-size: 13px;
+    color: #777;
+    text-align: right;
 }
 
+/* ==============================
+   CREATE SHORT URL
+============================== */
 
-@media (max-width: 600px) {
-  .dashboard-content {
-    padding: 20px 12px;
-  }
+.create-section form {
+    display: flex;
+    gap: 12px;
+}
 
-  .create-section,
-  .search-section,
-  .links-section {
+.create-section input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.create-section input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+.create-section button {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.create-section button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.25);
+}
+
+.create-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==============================
+   SEARCH SECTION
+============================== */
+
+.search-section form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-section input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-section input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+.search-section button {
+    padding: 12px 22px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-section button:hover {
+    background: #5365cf;
+}
+
+.search-section .reset-btn {
+    background: #e9ecf5;
+    color: #555;
+}
+
+.search-section .reset-btn:hover {
+    background: #dce1ef;
+}
+
+/* ==============================
+   DASHBOARD MESSAGE
+============================== */
+
+.dashboard-message {
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    background: #edf1ff;
+    color: #5365cf;
+    border-left: 4px solid #667eea;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ==============================
+   LINKS TABLE
+============================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.links-section table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.links-section thead {
+    background: #f4f6fb;
+}
+
+.links-section th {
     padding: 16px;
-  }
+    text-align: left;
+    font-size: 13px;
+    color: #555;
+    font-weight: 700;
+}
 
-  .dashboard-header {
-    padding: 18px;
-  }
+.links-section td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+    color: #555;
+}
+
+.links-section tbody tr {
+    transition: 0.2s;
+}
+
+.links-section tbody tr:hover {
+    background: #f9faff;
+}
+
+.original-url {
+    max-width: 300px;
+    overflow-wrap: anywhere;
+}
+
+.links-section td a {
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.links-section td a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   TABLE ACTION BUTTONS
+============================== */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    background: #667eea;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.actions button:hover {
+    background: #5365cf;
+}
+
+.actions .delete-btn {
+    background: #ffeded;
+    color: #e74c3c;
+}
+
+.actions .delete-btn:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ==============================
+   EMPTY MESSAGE
+============================== */
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 768px) {
+
+    .dashboard-header {
+        padding: 16px 5%;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-content {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 22px;
+    }
+
+    .create-section form,
+    .search-section form {
+        flex-direction: column;
+    }
+
+    .create-section button,
+    .search-section button {
+        width: 100%;
+    }
+
+    .analytics-item {
+        grid-template-columns: 85px 1fr 65px;
+        gap: 8px;
+    }
+
+    .analytics-item p,
+    .analytics-item span {
+        font-size: 12px;
+    }
+
+    .analytics-section,
+    .create-section,
+    .search-section,
+    .links-section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-header h1 {
+        font-size: 21px;
+    }
+
+    .dashboard-header button {
+        padding: 9px 17px;
+    }
+
+    .welcome-section h2 {
+        font-size: 24px;
+    }
+
+    .stat-card h2 {
+        font-size: 27px;
+    }
+
+    .analytics-item {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .analytics-item span {
+        text-align: left;
+    }
+
+    .links-section h3,
+    .analytics-section h3,
+    .create-section h3,
+    .search-section h3 {
+        font-size: 18px;
+    }
 }
