@@ -2,7 +2,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import ('../Pages/Register.css')
+import '../Pages/Register.css';
+
+const API_URL = import.meta.env.VITE_API_URL;
 
 function Register() {
   const [name, setName] = useState('');
@@ -17,14 +19,16 @@ function Register() {
 
     try {
       await axios.post(
-        'http://localhost:5000/api/auth/register',
+        `${API_URL}/api/auth/register`,
         { name, email, password }
       );
 
       alert('Registration successful! Please login.');
       navigate('/login');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
+      setError(
+        err.response?.data?.message || 'Registration failed'
+      );
     }
   };
 
